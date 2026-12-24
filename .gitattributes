@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+*.lsmod binary
+*.spv binary

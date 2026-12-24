@@ -1,0 +1,202 @@
+#:schema https://longshot.magicbean.dev/schemas/mod.schema.json
+id = "erlo68/better-rupees"
+name = "Better Rupees"
+version = "0.5.0"
+author = "erlo68"
+license = "GPL-3.0-or-later"
+sourceCode = "https://github.com/erlo68/Longshot-Better-Rupees"
+description = "Give rupees and silver puzzle tokens a refractive glass finish on their original meshes. Turn on Original rupees to switch back instantly."
+longDescription = "DESCRIPTION.md"
+api = "0.1"
+runtime = "js"
+entry = "src/main.ts"
+content = "src/content.ts"
+permissions = ["gfx.material","state.read","actors.spawn","content.add","actors.read","gfx.shader","ui.settings","storage"]
+multiplayer = "host"
+requires = ["gfx.programs.replaceMaterial","gfx.programs.preloadMaterial","actors.spawn","player.state.position"]
+
+[game]
+builds = ["*"]
+
+[[settings]]
+id = "original_rupees"
+type = "toggle"
+label = "Original rupees"
+help = "Use stock shading on the same pickups and silver puzzle tokens."
+default = false
+
+[[settings]]
+id = "internal_cuts"
+type = "toggle"
+label = "Internal cuts"
+help = "Toggle the inner cut. With Raytracing on, light still reflects off the back and sides when the cut is off. To see the cut, enable Trace inner faces and raise Facet detail above zero."
+default = true
+
+[[settings]]
+id = "raytracing"
+type = "toggle"
+label = "Raytracing"
+help = "Trace light through each rupee. Off keeps tinted glass, edge polish, glints and the game’s shadows. Switch back on to restore your optical effects."
+default = true
+
+[[settings]]
+id = "echo_finish"
+type = "toggle"
+label = "Echo finish"
+help = "Give each rupee a deep, saturated center and polished facets in its own color. Off restores the clear glass finish."
+default = true
+
+[[settings]]
+id = "inner_cut"
+type = "choice"
+label = "Interior cut"
+options = ["Classic", "Lozenge", "Step", "Sunburst", "Spoke", "Keel", "Crosscut", "Scissor"]
+help = "Spoke, Keel, Crosscut and Scissor join the six outer edges. Raise Facet detail above 0% to see internal facets."
+default = 4
+
+[[settings]]
+id = "facet_detail"
+type = "slider"
+label = "Facet detail"
+help = "Adjust the inner facets and polished edge glints. At 0% the glass still refracts and reflects light at its outer faces."
+min = 0
+max = 100
+step = 5
+default = 70
+unit = "%"
+
+[[settings]]
+id = "edge_polish"
+type = "choice"
+label = "Edge polish"
+options = ["Off", "Subtle", "Rounded", "Strong"]
+help = "Soften the transitions between faces for refraction and highlights on the native mesh. Keeps the outline and internal cut."
+default = 0
+
+[[settings]]
+id = "color_density"
+type = "slider"
+label = "Glass color"
+help = "Tint the light passing through each stone. At zero with full transmission, facets only redirect and concentrate light from the scene."
+min = 0
+max = 100
+step = 1
+default = 40
+unit = "%"
+
+[[settings]]
+id = "corner_glow"
+type = "slider"
+label = "Outer edge glow"
+help = "Light the six outer edges. The glow fades toward the center and stays even where edges meet. Set to 0% to turn it off."
+min = 0
+max = 100
+step = 10
+default = 50
+unit = "%"
+
+[[settings]]
+id = "glass_roughness"
+type = "slider"
+label = "Glass roughness"
+help = "Soften the highlights and frost the view through the glass. 0% is the current polished finish."
+min = 0
+max = 100
+step = 5
+default = 0
+unit = "%"
+
+[[settings]]
+id = "halation"
+type = "slider"
+label = "Lens bloom"
+help = "Soft light inside the glass and spill around bright facets when Exterior light is on. Independent of Outer edge glow. Set to 0% to turn off bloom."
+min = 0
+max = 200
+step = 10
+default = 100
+unit = "%"
+
+[[settings]]
+id = "temporal_filter"
+type = "choice"
+label = "DLSS / Frame Gen stability"
+options = ["Off", "Balanced", "Strong"]
+help = "Soften tiny reflections, caustic peaks and fine refraction before upscaling. Helps reduce shimmer. Does not change the renderer or enable frame generation."
+default = 0
+
+[[settings]]
+id = "motion_damping"
+type = "slider"
+label = "Motion damping"
+unit = "%"
+min = 0
+max = 100
+step = 5
+default = 0
+help = "Add filtering as the camera moves, then return to the selected stability level at rest. Try 50% for fast turns. Works even with stability off."
+
+[[settings]]
+id = "exterior"
+type = "toggle"
+label = "Exterior light"
+help = "Allow the depth-checked halo and ground caustics pass. Disable it for native material shading alone."
+default = true
+
+[[settings]]
+id = "ior"
+type = "slider"
+label = "Index of refraction × 100"
+min = 100
+max = 260
+step = 1
+default = 260
+
+[[settings]]
+id = "thickness"
+type = "slider"
+label = "Refraction distance at 1080p"
+unit = "px"
+min = 0
+max = 64
+step = 1
+default = 30
+
+[[settings]]
+id = "strength"
+type = "slider"
+label = "Glass transmission"
+help = "Control light passing through the crystal. At 0% the facets are solid. At 100% the refracted background is strongest. Switch Original rupees on for the game material."
+unit = "%"
+min = 0
+max = 100
+step = 1
+default = 100
+
+[[settings]]
+id = "shine"
+type = "slider"
+label = "Facet highlights"
+unit = "%"
+min = 0
+max = 200
+step = 5
+default = 100
+
+[[settings]]
+id = "spawn_color"
+type = "choice"
+label = "Spawn color"
+options = ["Random", "Green", "Blue", "Red", "Purple", "Silver", "Gold"]
+help = "Choose Silver to check the opaque pickup. Random mixes colors and avoids adjacent repeats."
+default = 0
+
+[[settings]]
+id = "spawn_count"
+type = "slider"
+label = "Rupees per press"
+help = "1 to 8 per press. A group that would exceed 32 requests in 60 frames is skipped. Longshot allows up to 64 live or pending spawns per mod."
+min = 1
+max = 8
+step = 1
+default = 8
