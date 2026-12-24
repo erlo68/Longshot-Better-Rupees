@@ -1,17 +1,17 @@
+<img src="docs/icon.png" width="88" height="88" align="right" alt="Better Rupees icon">
+
 # Better Rupees
 
 [Download the mod](https://github.com/erlo68/Longshot-Better-Rupees/releases/latest) · [Settings guide](mod/DESCRIPTION.md) · [Report an issue](https://github.com/erlo68/Longshot-Better-Rupees/issues)
 
 Better Rupees gives Longshot’s six pickup colors and silver puzzle tokens a refractive glass finish. It changes the material on the game’s original mesh. The facets, internal reflections and colored light change as the rupee turns.
 
-![Green, blue, red, purple, silver and gold pickups with Better Rupees on the Castle Town drawbridge](docs/better-rupees.png)
+![A gold rupee held aloft among six colors of faceted glass rupees](docs/better-rupees.jpg)
 
 <details>
-<summary>Compare the original material on the same pickups</summary>
+<summary>See the same gold rupee pickup with the original material</summary>
 
-![The original material on the same group of pickups](docs/original.png)
-
-Both frames are from a single session on Windows nightly 1945. The pickups keep spinning between captures.
+![The gold rupee and surrounding pickups with their original material](docs/original.jpg)
 
 </details>
 
@@ -26,9 +26,16 @@ Both frames are from a single session on Windows nightly 1945. The pickups keep 
 
 Start with **Interior cut** and **Glass color**. Turn **Internal cuts** off for a simpler stone that keeps outer reflections with raytracing enabled. **Echo finish** gives each color a more saturated center. For clear glass, turn that finish off and lower **Glass color**.
 
-**Raytracing settings** controls the paths through the stone, including dispersion, internal reflections and caustics. This runs in the shaders and needs no hardware ray tracing. **Exterior light** adds bloom and colored light on the ground. Try switching it off first if crowded scenes are slow.
+Use **Raytracing settings** to adjust dispersion, internal reflections and caustics. The shaders trace light inside the stone without requiring hardware ray tracing. **Exterior light** adds bloom and colored light on the ground. Try switching it off first if crowded scenes are slow.
 
-**Spawn rupees** places one to eight real pickups around Link. They can affect your balance if collected. Choose a color or use Random. No pickups spawn unless you press the button. The mod is configured for the host in multiplayer.
+<details>
+<summary>View the in-game settings for the Spoke cut</summary>
+
+<img src="docs/settings.png" width="680" alt="Better Rupees settings with Spoke selected, Facet detail at 70%, Glass color at 40% and Outer edge glow at 50%">
+
+</details>
+
+**Spawn rupees** places one to eight collectible pickups around Link. Choose a color or use Random. Collecting them can affect your balance. Silver rupees created with this button stay opaque when you switch back to **Original rupees**. The mod runs on the host in multiplayer.
 
 ## Permissions
 
@@ -38,12 +45,6 @@ Start with **Interior cut** and **Glass color**. Turn **Internal cuts** off for 
 | `state.read`, `actors.read` | Locate the player, camera and nearby pickups for placement and lighting. |
 | `actors.spawn`, `content.add` | Place pickups on request and define the opaque silver variant from the installed game. |
 | `ui.settings`, `storage` | Display the controls and remember the advanced settings. |
-
-## Limits
-
-- The glass stays at full coverage during the game’s blended pickup fades. Switching to the stock material preserves the opaque actor for silver pickups created by the mod.
-- Ray-traced water reflections can omit the replacement color. Refraction uses the scene available on screen.
-- Exterior lighting covers up to 64 nearby pickups. Longshot’s effect budget is shared with other mods. The pickup material can still work if exterior effects are unavailable.
 
 ## Check and package
 
