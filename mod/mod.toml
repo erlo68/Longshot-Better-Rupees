@@ -1,11 +1,11 @@
 #:schema https://longshot.magicbean.dev/schemas/mod.schema.json
 id = "erlo68/better-rupees"
 name = "Better Rupees"
-version = "0.5.0"
+version = "0.5.1"
 author = "erlo68"
 license = "GPL-3.0-or-later"
 sourceCode = "https://github.com/erlo68/Longshot-Better-Rupees"
-description = "Give rupees and silver puzzle tokens a refractive glass finish on their original meshes. Turn on Original rupees to switch back instantly."
+description = "Requires Longshot nightly 1922+ and Launcher 2.0.0+ (2.2.0+ for the catalog). Pick one of eight cuts for glass rupees and tune the tint, reflections and glow."
 longDescription = "DESCRIPTION.md"
 api = "0.1"
 runtime = "js"

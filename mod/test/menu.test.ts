@@ -14,6 +14,42 @@ const rays = {
 };
 
 export default {
+  "Controller reaches each tracing group and Back returns to the opening row": {
+    fake:true, run:async (game,assert)=>{
+      game.enterMap("test");
+      await game.start();
+      const ui=game.ui;
+      ui.host(mod,"settings",{width:900,height:400});
+      await game.frames(12);
+      const focused=(key:string)=>ui.focused().control===ui.find({focusKey:key}).id;
+      async function reach(key:string, direction:"down"|"up"="down") {
+        for(let i=0;i<16 && !focused(key);i++) {
+          ui.nav(direction);
+          await game.frames(2);
+        }
+        assert.ok(focused(key),direction+" reaches "+key);
+      }
+      await reach("openRaytracing");
+      const groups=["soft","scatter","micro"];
+      for (const [i,last] of groups.entries()) {
+        ui.nav("confirm");
+        await game.frames(12);
+        if(i>0) assert.ok(focused(groups[i-1]),"Reopening restores the last tracing control");
+        await reach("rt_group",i===0?"down":"up");
+        if(i>0) {
+          ui.nav("right");
+          await game.frames(5);
+        }
+        await reach(last);
+        assert.deepEqual(ui.reachable({focusKeyOnly:true}).missed.map(n=>n.props?.focusKey),[]);
+        ui.nav("back");
+        await game.frames(12);
+        assert.ok(focused("openRaytracing"),"Back restores focus after "+last);
+      }
+      assert.equal(game.spawned.live.length,0);
+      assert.equal(game.faults.length,0);
+    }
+  },
   "General reset restores every main row without changing the saved tracing groups": {
     fake:true, run:async (game,assert)=>{
       game.enterMap("test");

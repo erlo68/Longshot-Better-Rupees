@@ -2,9 +2,11 @@
 
 # Better Rupees
 
+**Requires [Longshot nightly 1922](https://git.magicbean.dev/MagicBeanDev/Longshot/releases/tag/nightly-1922-30d179cd) or later.** Use [Launcher 2.0.0](https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/releases/tag/v2.0.0) or later for a manual `.lsmod` install, or [2.2.0](https://git.magicbean.dev/MagicBeanDev/LongshotLauncher/releases/tag/v2.2.0) or later for the built-in catalog.
+
 [Download the mod](https://github.com/erlo68/Longshot-Better-Rupees/releases/latest) · [Settings guide](mod/DESCRIPTION.md) · [Report an issue](https://github.com/erlo68/Longshot-Better-Rupees/issues)
 
-Better Rupees gives Longshot’s six pickup colors and silver puzzle tokens a refractive glass finish. It changes the material on the game’s original mesh. The facets, internal reflections and colored light change as the rupee turns.
+Better Rupees gives all six rupee colors and silver puzzle tokens a refractive glass finish. Choose from eight crystal cuts and tune the tint, reflections and edge glow as you play.
 
 ![A gold rupee held aloft among six colors of faceted glass rupees](docs/better-rupees.jpg)
 
@@ -17,12 +19,14 @@ Better Rupees gives Longshot’s six pickup colors and silver puzzle tokens a re
 
 ## Install
 
-1. Use a Longshot build with [material replacement and preloading](https://git.magicbean.dev/MagicBeanDev/Longshot/pulls/4504). Windows nightly 1945 is a tested build.
-2. Download the `.lsmod` from **Releases**. Add it to the profile you play in and disable older Glass Rupees, Crystal Cut or local Better Rupees builds. The public package uses `erlo68/better-rupees` and has its own settings.
+1. Select the **Nightly** channel in the launcher. Longshot 4.3.1 lacks [material replacement and preloading](https://git.magicbean.dev/MagicBeanDev/Longshot/pulls/4504).
+2. Install **Better Rupees** from the catalog or add the `.lsmod` from **Releases** to the profile you play in. Disable older Glass Rupees, Crystal Cut or local Better Rupees builds. The public package uses `erlo68/better-rupees` and has its own settings.
 3. Review the permissions, enable the mod and restart Longshot. The restart lets the game load the opaque silver actor used by the spawn button.
-4. Open **Insert → Mods → Better Rupees**. Turn **Original rupees** on and off to compare the same pickups in place.
+4. Open **Insert → Mods → Better Rupees** to customize the glass.
 
 ## Tune the glass
+
+Use the D-pad or arrow keys to reach **Raytracing settings**. Press **B** or **Esc** to return to that row. Reopening the submenu restores focus to the last control you used.
 
 Start with **Interior cut** and **Glass color**. Turn **Internal cuts** off for a simpler stone that keeps outer reflections with raytracing enabled. **Echo finish** gives each color a more saturated center. For clear glass, turn that finish off and lower **Glass color**.
 
