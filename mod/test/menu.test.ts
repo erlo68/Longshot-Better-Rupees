@@ -40,11 +40,20 @@ export default {
           ui.nav("right");
           await game.frames(5);
         }
-        await reach(last);
+        // The reachability walk moves focus. Select the intended return row afterwards.
         assert.deepEqual(ui.reachable({focusKeyOnly:true}).missed.map(n=>n.props?.focusKey),[]);
+        await reach(last);
         ui.nav("back");
         await game.frames(12);
         assert.ok(focused("openRaytracing"),"Back restores focus after "+last);
+        for(const delay of [6,12,24]) {
+          ui.nav("confirm");
+          await game.frames(delay);
+          assert.ok(focused(last),"Reopening restores "+last+" after "+delay+" frames");
+          ui.nav("back");
+          await game.frames(delay);
+          assert.ok(focused("openRaytracing"),"Back returns to Raytracing settings");
+        }
       }
       assert.equal(game.spawned.live.length,0);
       assert.equal(game.faults.length,0);

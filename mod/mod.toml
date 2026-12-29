@@ -1,7 +1,7 @@
 #:schema https://longshot.magicbean.dev/schemas/mod.schema.json
 id = "erlo68/better-rupees"
 name = "Better Rupees"
-version = "0.5.1"
+version = "0.5.2"
 author = "erlo68"
 license = "GPL-3.0-or-later"
 sourceCode = "https://github.com/erlo68/Longshot-Better-Rupees"
